@@ -1,0 +1,155 @@
+schema: spec-driven
+
+context:
+  tech_stack:
+    - TypeScript
+    - React
+    - Next.js (App Router)
+    - Syncfusion EJ2 PDF Viewer React
+  conventions:
+    - Sample routes live under src/app/[theme]/pdfviewer/<sample-id>/page.tsx
+    - Samples are client components ('use client') and wire EJ2 via <PdfViewerComponent> and <Inject services=[...] />
+    - Viewer customization is done through lifecycle callbacks (e.g., created, documentLoad/documentLoaded)
+    - Theme is selected via hash routing (/:theme/pdfviewer/<sample-id>)
+  documentation_goal: >-
+    Provide an OpenSpec spec & debugging map for each PDF viewer sample, tracing how page.tsx wiring affects viewer behavior.
+  server_side_required_notes: >-
+    Samples in server-required mode perform HTTP requests to signing-related endpoints and/or rely on service-side trust/certificate processing.
+
+samples:
+  - id: default
+    name: Default Functionalities
+    category: PDF Viewer
+    file: src/app/[theme]/pdfviewer/default/page.tsx
+    spec: openspec/specs/default/spec.md
+    mode: standalone
+    hideOnDevice: false
+  - id: read-only
+    name: Read-Only
+    category: Document Security
+    file: src/app/[theme]/pdfviewer/read-only/page.tsx
+    spec: openspec/specs/read-only/spec.md
+    mode: standalone
+    hideOnDevice: false
+  - id: document-list
+    name: Document List
+    category: File Management
+    file: src/app/[theme]/pdfviewer/document-list/page.tsx
+    spec: openspec/specs/document-list/spec.md
+    mode: standalone
+    hideOnDevice: false
+  - id: multi-format-viewer
+    name: Multi-Format Viewer
+    category: File Management
+    file: src/app/[theme]/pdfviewer/multi-format-viewer/page.tsx
+    spec: openspec/specs/multi-format-viewer/spec.md
+    mode: standalone
+    hideOnDevice: false
+  - id: organize-pages
+    name: Organize Pages
+    category: Editor
+    file: src/app/[theme]/pdfviewer/organize-pages/page.tsx
+    spec: openspec/specs/organize-pages/spec.md
+    mode: standalone
+    hideOnDevice: false
+  - id: redaction
+    name: Redaction
+    category: Editor
+    file: src/app/[theme]/pdfviewer/redaction/page.tsx
+    spec: openspec/specs/redaction/spec.md
+    mode: standalone
+    hideOnDevice: false
+  - id: custom-toolbar
+    name: Toolbar
+    category: Customization
+    file: src/app/[theme]/pdfviewer/custom-toolbar/page.tsx
+    spec: openspec/specs/custom-toolbar/spec.md
+    mode: standalone
+    hideOnDevice: false
+  - id: custom-context-menu
+    name: Context Menu
+    category: Customization
+    file: src/app/[theme]/pdfviewer/custom-context-menu/page.tsx
+    spec: openspec/specs/custom-context-menu/spec.md
+    mode: standalone
+    hideOnDevice: false
+  - id: right-to-left
+    name: Right To Left
+    category: Localization
+    file: src/app/[theme]/pdfviewer/right-to-left/page.tsx
+    spec: openspec/specs/right-to-left/spec.md
+    mode: standalone
+    hideOnDevice: false
+  - id: form-filling
+    name: Form Filling
+    category: PDF Form
+    file: src/app/[theme]/pdfviewer/form-filling/page.tsx
+    spec: openspec/specs/form-filling/spec.md
+    mode: standalone
+    hideOnDevice: false
+  - id: form-designer
+    name: Form Designer
+    category: PDF Form
+    file: src/app/[theme]/pdfviewer/form-designer/page.tsx
+    spec: openspec/specs/form-designer/spec.md
+    mode: standalone
+    hideOnDevice: false
+  - id: esigning-form-designer
+    name: eSigning Form Designer
+    category: PDF Form
+    file: src/app/[theme]/pdfviewer/esigning-form-designer/page.tsx
+    spec: openspec/specs/esigning-form-designer/spec.md
+    mode: standalone
+    hideOnDevice: true
+  - id: esigning-pdf-forms
+    name: eSigning PDF Forms
+    category: PDF Form
+    file: src/app/[theme]/pdfviewer/esigning-pdf-forms/page.tsx
+    spec: openspec/specs/esigning-pdf-forms/spec.md
+    mode: standalone
+    hideOnDevice: false
+  - id: annotations
+    name: Annotations
+    category: Annotation
+    file: src/app/[theme]/pdfviewer/annotations/page.tsx
+    spec: openspec/specs/annotations/spec.md
+    mode: standalone
+    hideOnDevice: false
+  - id: programmatic-operations
+    name: Programmatic Operations
+    category: Annotation
+    file: src/app/[theme]/pdfviewer/programmatic-operations/page.tsx
+    spec: openspec/specs/programmatic-operations/spec.md
+    mode: standalone
+    hideOnDevice: false
+  - id: hand-written
+    name: Handwritten Signature
+    category: Signature
+    file: src/app/[theme]/pdfviewer/hand-written/page.tsx
+    spec: openspec/specs/hand-written/spec.md
+    mode: standalone
+    hideOnDevice: false
+  - id: invisible-digital-signature
+    name: Invisible Digital Signature
+    category: Signature
+    file: src/app/[theme]/pdfviewer/invisible-digital-signature/page.tsx
+    spec: openspec/specs/invisible-digital-signature/spec.md
+    mode: server-required
+    hideOnDevice: false
+  - id: visible-digital-signature
+    name: Visible Digital Signature
+    category: Signature
+    file: src/app/[theme]/pdfviewer/visible-digital-signature/page.tsx
+    spec: openspec/specs/visible-digital-signature/spec.md
+    mode: server-required
+    hideOnDevice: false
+
+rules:
+  spec:
+    - Every spec file must contain exactly the 9 OpenSpec sections and no placeholders.
+    - Spec header must include Status: complete (and no [TODO …] markers in the file).
+    - All requirements/flows must be traced 1-to-1 from the real sample source (openspec/specs/<id>/spec.md).
+  index:
+    - Rewrite openspec/specs/INDEX.md using the same sample order as src/app/[theme]/pdfviewer/config.tsx.
+    - INDEX.md rows must use the Mode values from this config.yaml.
+    - Every one of the 18 samples must be present in openspec/specs/INDEX.md.
