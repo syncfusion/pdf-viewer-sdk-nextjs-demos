@@ -2,6 +2,7 @@
 const nextConfig = {
     output: 'export',
     basePath: '/nextjs',
+    devIndicators: false,
     async redirects() {
         return [
             {
